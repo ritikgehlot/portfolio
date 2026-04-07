@@ -1,167 +1,114 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import "./styles/WhatIDo.css";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "gsap";
 
 const WhatIDo = () => {
-  const containerRef = useRef<(HTMLDivElement | null)[]>([]);
-  const setRef = (el: HTMLDivElement | null, index: number) => {
-    containerRef.current[index] = el;
-  };
+  const cardsRef = useRef<HTMLDivElement | null>(null);
+
+  const cards = useMemo(
+    () => [
+      {
+        title: "Machine Learning Systems",
+        subtitle: "From data to deployment",
+        points: [
+          "Model training + evaluation pipelines",
+          "Feature engineering and experimentation",
+          "Metrics-first iterations for real-world impact",
+        ],
+        tags: ["Python", "SQL", "ML", "Analytics"],
+      },
+      {
+        title: "Generative AI + NLP",
+        subtitle: "Reliable GenAI for production",
+        points: [
+          "LLM workflows with guardrails + evals",
+          "Speech-to-text and language understanding",
+          "Privacy-first, human-in-the-loop design",
+        ],
+        tags: ["Bedrock", "NLP", "Transcribe", "Comprehend"],
+      },
+      {
+        title: "IoT + Robotics Automation",
+        subtitle: "Smart devices and responsive systems",
+        points: [
+          "Sensor integration and embedded systems",
+          "Automation workflows for intelligent devices",
+          "Architecture for latency + robustness",
+        ],
+        tags: ["IoT", "Robotics", "C++", "Sensors"],
+      },
+      {
+        title: "AWS Cloud AI Solutions",
+        subtitle: "Scalable, ethical AI systems",
+        points: [
+          "Cloud-native AI pipelines and services",
+          "Deployment-ready architecture patterns",
+          "Security, reliability, and observability",
+        ],
+        tags: ["AWS", "Cloud", "MLOps", "Security"],
+      },
+    ],
+    []
+  );
+
   useEffect(() => {
-    if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
+    if (!cardsRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".what-card",
+        { autoAlpha: 0, y: 24, rotateX: 6 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          rotateX: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          stagger: 0.12,
+          scrollTrigger: {
+            trigger: cardsRef.current,
+            start: "top 70%",
+          },
         }
-      });
-    }
-    return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
-      });
-    };
+      );
+    }, cardsRef);
+    return () => ctx.revert();
   }, []);
   return (
-    <div className="whatIDO">
-      <div className="what-box">
-        <h2 className="title">
-          W<span className="hat-h2">HAT</span>
-          <div>
-            I<span className="do-h2"> DO</span>
-          </div>
+    <div className="whatIDO glow-divider" ref={cardsRef}>
+      <div className="what-header">
+        <h2 className="title what-title">
+          What <span className="do-h2">I Do</span>
         </h2>
+        <p className="para what-subtitle">
+          End-to-end AI engineering—from data pipelines and models to cloud
+          deployment, automation, and measurable outcomes.
+        </p>
       </div>
-      <div className="what-box">
-        <div className="what-box-in">
-          <div className="what-border2">
-            <svg width="100%">
-              <line
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="100%"
-                stroke="white"
-                strokeWidth="2"
-                strokeDasharray="7,7"
-              />
-              <line
-                x1="100%"
-                y1="0"
-                x2="100%"
-                y2="100%"
-                stroke="white"
-                strokeWidth="2"
-                strokeDasharray="7,7"
-              />
-            </svg>
-          </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 0)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="100%"
-                  y2="0"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
 
-            <div className="what-content-in">
-              <h3>AI & AUTOMATION</h3>
-              <h4>Workflow Intelligence for Organizations</h4>
-              <p>
-                AI specialist helping organizations automate workflows—internal ops
-                and customer-facing—so teams ship faster with less manual work.
-              </p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">LLMs &amp; agents</div>
-                <div className="what-tags">Workflow design</div>
-                <div className="what-tags">RAG &amp; retrieval</div>
-                <div className="what-tags">Evals &amp; guardrails</div>
-                <div className="what-tags">Integrations</div>
-                <div className="what-tags">Product strategy</div>
-              </div>
-              <div className="what-arrow"></div>
+      <div className="what-grid">
+        {cards.map((card) => (
+          <div key={card.title} className="what-card glass-surface">
+            <div className="what-card-top">
+              <h3>{card.title}</h3>
+              <h4>{card.subtitle}</h4>
+            </div>
+            <ul className="what-points">
+              {card.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+            <div className="what-tags-row">
+              {card.tags.map((t) => (
+                <span className="badge" key={t}>
+                  {t}
+                </span>
+              ))}
             </div>
           </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 1)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-            <div className="what-content-in">
-              <h3>BUILD &amp; SCALE</h3>
-              <h4>Shipping AI in Production</h4>
-              <p>
-                I build the systems behind it: APIs, data, voice/real-time, and
-                full-stack products—production-ready, not slide decks.
-              </p>
-              <h5>Skillset & tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Python</div>
-                <div className="what-tags">REST &amp; real-time APIs</div>
-                <div className="what-tags">PostgreSQL</div>
-                <div className="what-tags">MongoDB</div>
-                <div className="what-tags">React</div>
-                <div className="what-tags">Cloud &amp; infra</div>
-              </div>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </div>
   );
 };
 
 export default WhatIDo;
-
-function handleClick(container: HTMLDivElement) {
-  container.classList.toggle("what-content-active");
-  container.classList.remove("what-sibling");
-  if (container.parentElement) {
-    const siblings = Array.from(container.parentElement.children);
-
-    siblings.forEach((sibling) => {
-      if (sibling !== container) {
-        sibling.classList.remove("what-content-active");
-        sibling.classList.toggle("what-sibling");
-      }
-    });
-  }
-}

@@ -36,31 +36,43 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
-  let screenLight: any, monitor: any;
-  character?.children.forEach((object: any) => {
+  let screenLight: THREE.Mesh | undefined;
+  let monitor: THREE.Mesh | undefined;
+
+  character?.children.forEach((object) => {
     if (object.name === "Plane004") {
-      object.children.forEach((child: any) => {
-        child.material.transparent = true;
-        child.material.opacity = 0;
-        if (child.material.name === "Material.018") {
+      object.children.forEach((child) => {
+        if (!(child instanceof THREE.Mesh)) return;
+        const mat = child.material;
+        if (Array.isArray(mat)) return;
+        mat.transparent = true;
+        (mat as THREE.Material & { opacity?: number }).opacity = 0;
+        if ((mat as THREE.Material).name === "Material.018") {
           monitor = child;
-          child.material.color.set("#FFFFFF");
+          if ("color" in mat) {
+            (mat as THREE.MeshStandardMaterial).color.set("#FFFFFF");
+          }
         }
       });
     }
-    if (object.name === "screenlight") {
-      object.material.transparent = true;
-      object.material.opacity = 0;
-      object.material.emissive.set("#B0F5EA");
-      gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
-        emissiveIntensity: () => intensity * 8,
-        duration: () => Math.random() * 0.6,
-        delay: () => Math.random() * 0.1,
-      });
+    if (object.name === "screenlight" && object instanceof THREE.Mesh) {
+      const mat = object.material;
+      if (!Array.isArray(mat)) {
+        mat.transparent = true;
+        (mat as THREE.Material & { opacity?: number }).opacity = 0;
+        if ("emissive" in mat) {
+          (mat as THREE.MeshStandardMaterial).emissive.set("#B0F5EA");
+        }
+        gsap.timeline({ repeat: -1, repeatRefresh: true }).to(mat, {
+          emissiveIntensity: () => intensity * 8,
+          duration: () => Math.random() * 0.6,
+          delay: () => Math.random() * 0.1,
+        });
+      }
       screenLight = object;
     }
   });
-  let neckBone = character?.getObjectByName("spine005");
+  const neckBone = character?.getObjectByName("spine005");
   if (window.innerWidth > 1024) {
     if (character) {
       tl1
@@ -87,18 +99,10 @@ export function setCharTimeline(
         )
         .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0)
         .to(neckBone!.rotation, { x: 0.6, delay: 2, duration: 3 }, 0)
-        .to(monitor.material, { opacity: 1, duration: 0.8, delay: 3.2 }, 0)
-        .to(screenLight.material, { opacity: 1, duration: 0.8, delay: 4.5 }, 0)
         .fromTo(
           ".what-box-in",
           { display: "none" },
           { display: "flex", duration: 0.1, delay: 6 },
-          0
-        )
-        .fromTo(
-          monitor.position,
-          { y: -10, z: 2 },
-          { y: 0, z: 0, delay: 1.5, duration: 3 },
           0
         )
         .fromTo(
@@ -107,6 +111,21 @@ export function setCharTimeline(
           { opacity: 0, scale: 0, y: "-70%", duration: 5, delay: 2 },
           0.3
         );
+
+      if (monitor && !Array.isArray(monitor.material)) {
+        const monitorMat = monitor.material as THREE.Material & { opacity: number };
+        tl2.to(monitorMat, { opacity: 1, duration: 0.8, delay: 3.2 }, 0).fromTo(
+          monitor.position,
+          { y: -10, z: 2 },
+          { y: 0, z: 0, delay: 1.5, duration: 3 },
+          0
+        );
+      }
+
+      if (screenLight && !Array.isArray(screenLight.material)) {
+        const screenMat = screenLight.material as THREE.Material & { opacity: number };
+        tl2.to(screenMat, { opacity: 1, duration: 0.8, delay: 4.5 }, 0);
+      }
 
       tl3
         .fromTo(

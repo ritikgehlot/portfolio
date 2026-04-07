@@ -43,6 +43,23 @@
   will-change: left, top;
   transition: transform 0.3s ease-out;
 }
+.social-icons span::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 16px;
+  background: radial-gradient(60px 60px at 50% 30%,
+      rgba(34, 211, 238, 0.16),
+      rgba(124, 58, 237, 0.10),
+      rgba(0, 0, 0, 0) 70%);
+  filter: blur(10px);
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+.social-icons span:hover::before {
+  opacity: 1;
+}
 .resume-button {
   position: absolute;
   z-index: 99;
@@ -56,14 +73,15 @@
   font-size: 15px;
   line-height: 15px;
   font-weight: 600;
-  color: #5e5e5e;
+  color: rgba(234, 240, 255, 0.55);
   cursor: pointer;
   transition: 0.5s;
   transform-origin: left bottom;
   transform: translateX(100%) rotateZ(-90deg);
 }
 .resume-button:hover {
-  color: #fff;
+  color: rgba(234, 240, 255, 0.95);
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
 }
 div.resume-button span {
   color: #fff;

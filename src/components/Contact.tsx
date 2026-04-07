@@ -2,36 +2,40 @@ import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
 
 const Contact = () => {
+  const email = "ritikgehlot2007@gmail.com";
+  const githubUrl = "https://github.com/ritikgehlot";
+  const linkedinUrl = "https://www.linkedin.com/in/ritik-2b6553355/";
+
   return (
     <div className="contact-section section-container" id="contact">
       <div className="contact-container">
         <h3>Contact</h3>
+        <p className="para contact-cta">
+          Let’s build impactful AI solutions together.
+        </p>
         <div className="contact-flex">
           <div className="contact-box">
             <h4>Connect</h4>
             <p>
               <a
-                href="https://www.linkedin.com/in/akashrmalhotra/"
-                target="_blank"
-                rel="noreferrer"
+                href={`mailto:${email}`}
                 data-cursor="disable"
               >
-                LinkedIn — akashrmalhotra
+                Email — {email}
               </a>
             </p>
             <h4>Education</h4>
             <p>
-              PGPWE (MBA), Indian Institute of Management, Lucknow — 2021–2023
+              BS Applied AI &amp; Data Science — IIT Jodhpur
             </p>
             <p>
-              B.Tech Computer Science, Manav Rachna Educational Institutions —
-              2009–2013
+              Business Analytics (Minor) — IIT Mandi
             </p>
           </div>
           <div className="contact-box">
             <h4>Social</h4>
             <a
-              href="https://github.com/akashrmalhotra"
+              href={githubUrl}
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
@@ -40,7 +44,7 @@ const Contact = () => {
               GitHub <MdArrowOutward />
             </a>
             <a
-              href="https://www.linkedin.com/in/akashrmalhotra/"
+              href={linkedinUrl}
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
@@ -48,28 +52,10 @@ const Contact = () => {
             >
               LinkedIn <MdArrowOutward />
             </a>
-            <a
-              href="https://www.youtube.com/@Leftbraincoder"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              YouTube <MdArrowOutward />
-            </a>
-            <a
-              href="https://www.instagram.com/leftbraincoder/"
-              target="_blank"
-              rel="noreferrer"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Instagram <MdArrowOutward />
-            </a>
           </div>
           <div className="contact-box">
             <h2>
-              Designed and Developed <br /> by <span>Akash Malhotra</span>
+              Designed and Developed <br /> by <span>Ritik</span>
             </h2>
             <h5>
               <MdCopyright /> 2026

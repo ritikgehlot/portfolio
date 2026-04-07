@@ -20,14 +20,19 @@
   text-transform: uppercase;
   letter-spacing: 7px;
   font-weight: 400;
-  color: var(--accentColor);
+  color: var(--accentColor2);
 }
 
 .about-me p {
-  font-size: 33px;
-  font-weight: 600;
-  line-height: 36px;
-  letter-spacing: 1px;
+  font-size: 26px;
+  font-weight: 520;
+  line-height: 34px;
+  letter-spacing: 0.3px;
+  color: rgba(234, 240, 255, 0.88);
+}
+.about-me p strong {
+  color: rgba(234, 240, 255, 0.98);
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.12);
 }
 
 @media only screen and (min-width: 600px) {

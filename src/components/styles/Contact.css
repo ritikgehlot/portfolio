@@ -4,14 +4,20 @@
   margin-top: 100px;
   position: relative;
   z-index: 2;
-  background-color: var(--backgroundColor);
 }
 
 .contact-section h3 {
-  font-size: 60px;
-  font-weight: 400;
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 650;
   text-transform: uppercase;
   margin: 0;
+}
+
+.contact-cta {
+  margin: 12px 0 26px;
+  color: rgba(234, 240, 255, 0.75);
+  max-width: 820px;
+  line-height: 1.8;
 }
 
 .contact-flex {
@@ -37,7 +43,8 @@
 
 a.contact-social {
   font-size: 25px;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid rgba(130, 170, 255, 0.22);
+  padding-bottom: 8px;
 }
 
 .contact-box h2 {
@@ -47,7 +54,10 @@ a.contact-social {
 }
 
 .contact-box h2>span {
-  color: var(--accentColor);
+  background: var(--gradAccent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .contact-box h5 {

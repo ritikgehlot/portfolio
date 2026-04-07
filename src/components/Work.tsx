@@ -1,143 +1,128 @@
-import { useState, useCallback } from "react";
 import "./styles/Work.css";
-import WorkImage from "./WorkImage";
-import { MdArrowBack, MdArrowForward } from "react-icons/md";
+import { useEffect, useMemo, useRef } from "react";
+import { FaGithub } from "react-icons/fa6";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const projects = [
-  {
-    title: "CallHQ",
-    category: "Voice AI Calling Platform",
-    tools: "Voice AI, Calling Automation, CRM Integrations",
-    image: "/images/callhq.png",
-    link: "https://callhq.ai",
-  },
-  {
-    title: "Whatsapp Automation",
-    category: "WABA Application",
-    tools: "WhatsApp Business API, Workflow Automation, Notifications",
-    image: "/images/whatsapp.png",
-    link: "https://whatsapp.callhq.ai",
-  },
-  {
-    title: "Broki",
-    category: "Real Estate Platform for FnB Industry",
-    tools: "Property Discovery, Lead Management, Marketplace Workflows",
-    image: "/images/broki.png",
-    link: "https://broki.in",
-  },
-  {
-    title: "Orrdr.com",
-    category: "Ecommerce Platform and Mobile App",
-    tools: "Ecommerce, Mobile Experience, Order Management",
-    image: "/images/orrdr.png",
-    link: "https://orrdr.com",
-  },
-];
+gsap.registerPlugin(ScrollTrigger);
 
 const Work = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
+  const sectionRef = useRef<HTMLDivElement | null>(null);
 
-  const goToSlide = useCallback(
-    (index: number) => {
-      if (isAnimating) return;
-      setIsAnimating(true);
-      setCurrentIndex(index);
-      setTimeout(() => setIsAnimating(false), 500);
-    },
-    [isAnimating]
+  const projects = useMemo(
+    () => [
+      {
+        title: "THERAASSIST AI",
+        subtitle: "AI-powered workflow assistant for therapists",
+        highlights: [
+          "Automated patient intake, appointment scheduling, and session summarization",
+          "Reduced onboarding time by 66%",
+          "Privacy-first, human-in-loop AI for safe clinical workflows",
+        ],
+        tech: ["AWS Bedrock", "Transcribe", "Comprehend", "NLP", "ML"],
+        github: "https://github.com/ritikgehlot",
+      },
+      {
+        title: "SBI YONO Fraud Detection",
+        subtitle: "Fraud detection pipeline for suspicious transactions",
+        highlights: [
+          "ML classification + anomaly detection for real-time risk scoring",
+          "Explainable insights with analyst-friendly dashboards",
+          "Designed for scalable batch + streaming ingestion patterns",
+        ],
+        tech: ["Machine Learning", "Anomaly Detection", "XAI", "Data Analytics"],
+        github: "https://github.com/ritikgehlot",
+      },
+      {
+        title: "Retail AI Recommendation System",
+        subtitle: "Personalized recommendations using ML ranking + analytics",
+        highlights: [
+          "User/item modeling and ranking optimization",
+          "Offline evaluation + iterative improvements based on metrics",
+          "Production-oriented design for performance and reliability",
+        ],
+        tech: ["ML Ranking", "Python", "SQL", "Analytics"],
+        github: "https://github.com/ritikgehlot",
+      },
+    ],
+    []
   );
 
-  const goToPrev = useCallback(() => {
-    const newIndex =
-      currentIndex === 0 ? projects.length - 1 : currentIndex - 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
-
-  const goToNext = useCallback(() => {
-    const newIndex =
-      currentIndex === projects.length - 1 ? 0 : currentIndex + 1;
-    goToSlide(newIndex);
-  }, [currentIndex, goToSlide]);
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".work-card",
+        { autoAlpha: 0, y: 26, rotateX: 6 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          rotateX: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.14,
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 70%",
+          },
+        }
+      );
+    }, sectionRef);
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className="work-section" id="work">
+    <div className="work-section glow-divider" id="work" ref={sectionRef}>
       <div className="work-container section-container">
-        <h2>
-          My <span>Work</span>
-        </h2>
+        <div className="work-head">
+          <h2 className="title">
+            Featured <span>Projects</span>
+          </h2>
+          <p className="para work-subhead">
+            Privacy-first AI systems, ML pipelines, and production-oriented
+            engineering—built for measurable outcomes.
+          </p>
+        </div>
 
-        <div className="carousel-wrapper">
-          {/* Navigation Arrows */}
-          <button
-            className="carousel-arrow carousel-arrow-left"
-            onClick={goToPrev}
-            aria-label="Previous project"
-            data-cursor="disable"
-          >
-            <MdArrowBack />
-          </button>
-          <button
-            className="carousel-arrow carousel-arrow-right"
-            onClick={goToNext}
-            aria-label="Next project"
-            data-cursor="disable"
-          >
-            <MdArrowForward />
-          </button>
+        <div className="work-grid">
+          {projects.map((p) => (
+            <article className="work-card glass-surface" key={p.title}>
+              <div className="work-card-glow" aria-hidden="true" />
 
-          {/* Slides */}
-          <div className="carousel-track-container">
-            <div
-              className="carousel-track"
-              style={{
-                transform: `translateX(-${currentIndex * 100}%)`,
-              }}
-            >
-              {projects.map((project, index) => (
-                <div className="carousel-slide" key={index}>
-                  <div className="carousel-content">
-                    <div className="carousel-info">
-                      <div className="carousel-number">
-                        <h3>0{index + 1}</h3>
-                      </div>
-                      <div className="carousel-details">
-                        <h4>{project.title}</h4>
-                        <p className="carousel-category">
-                          {project.category}
-                        </p>
-                        <div className="carousel-tools">
-                          <span className="tools-label">Tools & Features</span>
-                          <p>{project.tools}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="carousel-image-wrapper">
-                      <WorkImage
-                        image={project.image}
-                        alt={project.title}
-                        link={project.link}
-                      />
-                    </div>
-                  </div>
+              <div className="work-card-top">
+                <div>
+                  <h3>{p.title}</h3>
+                  <p className="work-card-subtitle">{p.subtitle}</p>
                 </div>
-              ))}
-            </div>
-          </div>
+                <div className="work-card-actions">
+                  <a
+                    className="btn-glow work-btn"
+                    href={p.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor="disable"
+                    aria-label={`Open ${p.title} on GitHub`}
+                  >
+                    <FaGithub /> GitHub
+                  </a>
+                </div>
+              </div>
 
-          {/* Dot Indicators */}
-          <div className="carousel-dots">
-            {projects.map((_, index) => (
-              <button
-                key={index}
-                className={`carousel-dot ${index === currentIndex ? "carousel-dot-active" : ""
-                  }`}
-                onClick={() => goToSlide(index)}
-                aria-label={`Go to project ${index + 1}`}
-                data-cursor="disable"
-              />
-            ))}
-          </div>
+              <ul className="work-highlights">
+                {p.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+
+              <div className="work-badges">
+                {p.tech.map((t) => (
+                  <span className="badge" key={t}>
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </div>

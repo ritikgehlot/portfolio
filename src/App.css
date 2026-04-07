@@ -9,6 +9,120 @@
   -webkit-transform: translateZ(0);
   transform: translateZ(0);
 }
+
+/* Premium shared styles (reused across sections) */
+.glass-surface {
+  background: var(--surfaceColor);
+  border: 1px solid var(--surfaceBorder);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glow-divider {
+  position: relative;
+}
+.glow-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  transform: translateX(-50%);
+  width: min(820px, 92vw);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0),
+    rgba(34, 211, 238, 0.35),
+    rgba(124, 58, 237, 0.25),
+    rgba(0, 0, 0, 0)
+  );
+  filter: drop-shadow(0 0 12px rgba(34, 211, 238, 0.25));
+  pointer-events: none;
+}
+
+.btn-glow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(130, 170, 255, 0.22);
+  background: linear-gradient(180deg, rgba(10, 14, 26, 0.85), rgba(5, 8, 16, 0.75));
+  color: var(--textColor);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(34, 211, 238, 0.55),
+    rgba(124, 58, 237, 0.45),
+    rgba(34, 211, 238, 0.55)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.btn-glow:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.35);
+  box-shadow: 0 14px 45px rgba(34, 211, 238, 0.10), 0 18px 60px rgba(124, 58, 237, 0.10);
+}
+.btn-glow:active {
+  transform: translateY(-1px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 170, 255, 0.18);
+  background: rgba(12, 16, 30, 0.55);
+  color: rgba(234, 240, 255, 0.82);
+  font-size: 12px;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+/* Subtle ambient background glows */
+.container-main::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(900px 500px at 20% 10%, rgba(34, 211, 238, 0.12), rgba(0, 0, 0, 0) 60%),
+    radial-gradient(800px 480px at 85% 15%, rgba(124, 58, 237, 0.11), rgba(0, 0, 0, 0) 60%),
+    radial-gradient(760px 520px at 50% 95%, rgba(34, 211, 238, 0.07), rgba(0, 0, 0, 0) 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container-main {
+  isolation: isolate;
+}
+.container-main > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-glow {
+    transition: none;
+  }
+  .btn-glow:hover {
+    transform: none;
+  }
+}
 @media only screen and (max-width: 1600px) {
   .section-container {
     width: 1200px;

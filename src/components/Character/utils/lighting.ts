@@ -3,7 +3,7 @@ import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
 const setLighting = (scene: THREE.Scene) => {
-  const directionalLight = new THREE.DirectionalLight(0x5eead4, 0);
+  const directionalLight = new THREE.DirectionalLight(0x7c3aed, 0);
   directionalLight.intensity = 0;
   directionalLight.position.set(-0.47, -0.32, -1);
   directionalLight.castShadow = true;
@@ -27,12 +27,17 @@ const setLighting = (scene: THREE.Scene) => {
       scene.environmentRotation.set(5.76, 85.85, 1);
     });
 
-  function setPointLight(screenLight: any) {
-    if (screenLight.material.opacity > 0.9) {
-      pointLight.intensity = screenLight.material.emissiveIntensity * 20;
-    } else {
-      pointLight.intensity = 0;
-    }
+  function setPointLight(screenLight: THREE.Object3D | null) {
+    const maybeMesh = screenLight as unknown as THREE.Mesh | null;
+    const material = maybeMesh && !Array.isArray(maybeMesh.material) ? maybeMesh.material : null;
+    const opacity =
+      material && "opacity" in material ? (material as THREE.Material & { opacity: number }).opacity : 0;
+    const emissiveIntensity =
+      material && "emissiveIntensity" in material
+        ? (material as THREE.Material & { emissiveIntensity: number }).emissiveIntensity
+        : 0;
+
+    pointLight.intensity = opacity > 0.9 ? emissiveIntensity * 20 : 0;
   }
   const duration = 2;
   const ease = "power2.inOut";
